@@ -1,0 +1,115 @@
+.contact-form {
+	display: grid;
+	gap: var(--space-md);
+	max-width: 600px;
+}
+
+.form-group {
+	position: relative;
+	margin-top: var(--space-md);
+}
+
+.form-group input,
+.form-group textarea {
+	width: 100%;
+	padding: var(--space-sm);
+	border: 2px solid transparent;
+	border-radius: 8px;
+	background: var(--color-surface);
+	color: var(--color-text);
+	font-family: inherit;
+	font-size: var(--step-0);
+	transition: all 0.3s ease;
+}
+
+.form-group input:focus,
+.form-group textarea:focus {
+	outline: none;
+	border-color: var(--color-primary);
+	box-shadow: 0 0 0 4px hsla(var(--primary-hue) 80% 70% / 0.15);
+}
+
+.form-group label {
+	position: absolute;
+	left: var(--space-sm);
+	top: 50%;
+	transform: translateY(-50%);
+	background: var(--color-surface);
+	padding: 0 0.25rem;
+	color: var(--color-text);
+	transition: all 0.2s ease;
+	pointer-events: none;
+}
+
+/* :has() magic */
+.form-group:has(input:focus) label,
+.form-group:has(textarea:focus) label,
+.form-group:has(input:not(:placeholder-shown)) label,
+.form-group:has(textarea:not(:placeholder-shown)) label {
+	top: 0;
+	transform: translateY(-100%) scale(0.85);
+	color: var(--color-primary);
+}
+
+.form-group:has(input:invalid:not(:placeholder-shown)) {
+	--color-error: hsl(0 70% 60%);
+	animation: shake 0.3s ease;
+}
+
+.form-group:has(input:invalid:not(:placeholder-shown)) .error-message {
+	display: block;
+}
+
+.error-message {
+	display: none;
+	color: var(--color-error);
+	font-size: 0.875rem;
+	margin-top: 0.25rem;
+}
+
+@keyframes shake {
+	0%,
+	100% {
+		transform: translateX(0);
+	}
+	25% {
+		transform: translateX(-5px);
+	}
+	75% {
+		transform: translateX(5px);
+	}
+}
+
+.submit-btn {
+	position: relative;
+	background: var(--color-primary);
+	color: white;
+	border: none;
+	padding: var(--space-sm) var(--space-md);
+	border-radius: 8px;
+	font-weight: 600;
+	cursor: pointer;
+	overflow: hidden;
+	min-height: 44px;
+	transition: transform 0.2s ease;
+}
+
+.submit-btn:hover {
+	transform: scale(1.02);
+}
+
+.submit-btn:active {
+	transform: scale(0.98);
+}
+
+.btn-particles {
+	position: absolute;
+	inset: 0;
+	pointer-events: none;
+	opacity: 0;
+	transition: opacity 0.3s ease;
+}
+
+.submit-btn:hover .btn-particles {
+	opacity: 1;
+}

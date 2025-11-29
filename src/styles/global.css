@@ -1,0 +1,93 @@
+/* 1. Custom Properties con light-dark() */
+:root {
+	--primary-hue: 260;
+	--neutral-hue: 220;
+
+	--color-bg: light-dark(#faf9ff, #0a0a0f);
+	--color-surface: light-dark(#ffffff, #15151f);
+	--color-primary: light-dark(
+		hsl(var(--primary-hue) 60% 55%),
+		hsl(var(--primary-hue) 80% 70%)
+	);
+	--color-text: light-dark(#1a1a2e, #f0f0f0);
+
+	/* 2. Fluid typography */
+	--step-0: clamp(1rem, 0.95rem + 0.25vw, 1.125rem);
+	--step-1: clamp(1.125rem, 1rem + 0.63vw, 1.5rem);
+	--step-2: clamp(1.25rem, 1.05rem + 1.25vw, 2rem);
+	--step-3: clamp(1.5rem, 1.18rem + 2.08vw, 2.75rem);
+
+	/* 3. Space scale */
+	--space-xs: clamp(0.5rem, 0.45rem + 0.25vw, 0.75rem);
+	--space-sm: clamp(1rem, 0.95rem + 0.25vw, 1.125rem);
+	--space-md: clamp(1.5rem, 1.4rem + 0.5vw, 2rem);
+	--space-lg: clamp(2rem, 1.8rem + 1vw, 3rem);
+
+	/* 4. Transiciones */
+	--transition-slow: 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+	--transition-fast: 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* 5. Container Queries */
+@container (min-width: 400px) {
+	.card-layout {
+		grid-template-columns: repeat(2, 1fr);
+	}
+}
+
+@container (min-width: 800px) {
+	.card-layout {
+		grid-template-columns: repeat(3, 1fr);
+	}
+}
+
+/* 6. :has() para formulario inteligente */
+.form-group:has(input:focus) label {
+	transform: translateY(-4px) scale(0.85);
+	color: var(--color-primary);
+}
+
+.form-group:has(input:invalid:not(:placeholder-shown)) {
+	--color-error: hsl(0 70% 60%);
+	animation: shake 0.3s ease;
+}
+
+/* 7. Scroll-driven animations */
+@keyframes rotate-cube {
+	from {
+		transform: rotateY(0deg);
+	}
+	to {
+		transform: rotateY(360deg);
+	}
+}
+
+.hero-cube {
+	animation: rotate-cube linear;
+	animation-timeline: scroll(root block);
+}
+
+/* 8. View Transitions */
+::view-transition-old(root),
+::view-transition-new(root) {
+	animation-duration: 0.4s;
+	animation-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* 9. Reset y base */
+*,
+*::before,
+*::after {
+	box-sizing: border-box;
+}
+
+body {
+	font-family: 'Inter Variable', sans-serif;
+	font-size: var(--step-0);
+	line-height: 1.6;
+	color: var(--color-text);
+	background: var(--color-bg);
+
+	/* Evita repaint en scroll */
+	content-visibility: auto;
+}

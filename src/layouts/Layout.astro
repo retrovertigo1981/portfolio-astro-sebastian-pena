@@ -1,0 +1,153 @@
+---
+import '../styles/global.css';
+
+interface Props {
+	title: string;
+	description?: string;
+}
+
+const {
+	title,
+	description = 'Desarrollador web especializado en experiencias 3D y performance',
+} = Astro.props;
+---
+
+<!doctype html>
+<html lang='es' data-theme='auto'>
+	<head>
+		<meta charset='UTF-8' />
+		<meta name='viewport' content='width=device-width, initial-scale=1.0' />
+		<meta name='description' content={description} />
+
+		<!-- Preload critical fonts -->
+		<link
+			rel='preload'
+			href='/fonts/inter-var.woff2'
+			as='font'
+			type='font/woff2'
+			crossorigin
+		/>
+
+		<!-- Preload CSS -->
+		<link rel='preload' href='/styles/global.css' as='style' />
+
+		<!-- View Transitions API -->
+		<meta name='view-transition' content='same-origin' />
+
+		<title>{title}</title>
+
+		<!-- Favicon -->
+		<link rel='icon' type='image/svg+xml' href='/favicon.svg' />
+
+		<!-- Partytown Script -->
+		<script type='text/partytown'>
+			// Analytics u otros scripts externos
+		</script>
+
+		<!-- Schema.org JSON-LD -->
+		<script
+			type='application/ld+json'
+			set:html={JSON.stringify({
+				'@context': 'https://schema.org',
+				'@type': 'Person',
+				name: 'Sebastián Peña',
+				jobTitle: 'Desarrollador Web',
+				url: 'https://sebastian-pena.com',
+				sameAs: [
+					'https://github.com/sebastian-pena',
+					'https://linkedin.com/in/sebastian-pena',
+				],
+			})}
+		/>
+	</head>
+
+	<body>
+		<a href='#main-content' class='skip-link'>
+			Saltar al contenido principal
+		</a>
+
+		<div class='noise-overlay'></div>
+
+		<main id='main-content'>
+			<slot />
+		</main>
+
+		<!-- Nav de accesibilidad -->
+		<nav class='nav-accessibility' aria-label='Navegación rápida'>
+			<button id='theme-toggle' aria-label='Cambiar tema'>
+				<span class='icon-sun'>☀️</span>
+				<span class='icon-moon'>🌙</span>
+			</button>
+		</nav>
+	</body>
+</html>
+
+<style is:global>
+	/* Theme toggle con :has() */
+	html:has(#theme-toggle:checked) {
+		color-scheme: dark;
+	}
+
+	/* Skip link para accesibilidad */
+	.skip-link {
+		position: absolute;
+		top: -40px;
+		left: 0;
+		background: var(--color-primary);
+		color: white;
+		padding: 8px;
+		text-decoration: none;
+		z-index: 100;
+	}
+
+	.skip-link:focus {
+		top: 0;
+	}
+
+	/* Nav fija */
+	.nav-accessibility {
+		position: fixed;
+		bottom: 2rem;
+		right: 2rem;
+		z-index: 50;
+	}
+
+	#theme-toggle {
+		background: var(--color-surface);
+		border: 2px solid var(--color-primary);
+		border-radius: 50%;
+		width: 44px;
+		height: 44px;
+		display: grid;
+		place-items: center;
+		cursor: pointer;
+		transition: transform 0.2s ease;
+	}
+
+	#theme-toggle:hover {
+		transform: scale(1.1);
+	}
+
+	#theme-toggle .icon-moon {
+		display: none;
+	}
+
+	@media (prefers-color-scheme: dark) {
+		#theme-toggle .icon-sun {
+			display: none;
+		}
+		#theme-toggle .icon-moon {
+			display: block;
+		}
+	}
+
+	/* Efecto de ruido sutil */
+	.noise-overlay {
+		position: fixed;
+		inset: 0;
+		opacity: 0.03;
+		background-image: url('/noise.png');
+		pointer-events: none;
+		z-index: -1;
+	}
+</style>

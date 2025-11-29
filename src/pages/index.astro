@@ -1,0 +1,174 @@
+---
+import Layout from '../layouts/Layout.astro';
+import HeroCube from '../components/HeroCube.tsx';
+import ProjectCard from '../components/ProjectCard.tsx';
+import ContactForm from '../components/ContactForm.tsx';
+import { projects } from '../data/projects';
+---
+
+<Layout title='Sebastián Peña - Desarrollador Web'>
+	<!-- Hero Section con 3D -->
+	<section class='hero'>
+		<div class='hero-container'>
+			<div class='hero-visual'>
+				<HeroCube client:load />
+			</div>
+
+			<div class='hero-content'>
+				<h1 class='hero-title'>
+					<span class='glitch' data-text='Sebastián Peña'>Sebastián Peña</span>
+				</h1>
+
+				<p class='hero-tagline'>
+					<span class='typewriter'>Full-Stack Developer & 3D Enthusiast</span>
+					<span class='cursor'></span>
+				</p>
+
+				<div class='cta-group'>
+					<a href='#projects' class='cta-primary'>
+						Explorar Proyectos
+						<svg class='arrow' viewBox='0 0 24 24'>
+							<path
+								d='M7 17L17 7M17 7H7M17 7V17'
+								stroke='currentColor'
+								stroke-width='2'
+								fill='none'></path>
+						</svg>
+					</a>
+
+					<a href='/cv-sebastian-pena.pdf' class='cta-secondary' download>
+						<span class='icon'>📄</span> Descargar CV
+					</a>
+				</div>
+			</div>
+		</div>
+	</section>
+
+	<!-- About Section -->
+	<section class='about' id='about'>
+		<div class='about-container'>
+			<div class='bio-card'>
+				<h2>Sobre mí</h2>
+				<p>
+					Soy un desarrollador que ve el código como un lienzo en blanco. Cada
+					proyecto es una oportunidad de crear algo que no existía antes. Entre
+					líneas de código, encontrás un tipo que le gusta el café de
+					especialidad, los beats de techno minimal y creer que cada bug es solo
+					una oportunidad disfrazada de frustración.
+				</p>
+			</div>
+
+			<div class='stats'>
+				<div class='stat-item'>
+					<div class='stat-number' data-target='127'>0</div>
+					<span>Proyectos completados</span>
+				</div>
+				<div class='stat-item'>
+					<div class='stat-number' data-target='98'>0</div>
+					<span>% Clientes satisfechos</span>
+				</div>
+			</div>
+		</div>
+	</section>
+
+	<!-- Projects Section -->
+	<section class='projects' id='projects'>
+		<h2>Proyectos</h2>
+
+		<div class='filter-bar'>
+			<button data-filter='all' class='filter-btn active'>Todos</button>
+			<button data-filter='frontend' class='filter-btn'>Frontend</button>
+			<button data-filter='fullstack' class='filter-btn'>Full-Stack</button>
+			<button data-filter='3d' class='filter-btn'>3D Web</button>
+		</div>
+
+		<div class='projects-grid' data-container>
+			{
+				projects.map((project) => (
+					<ProjectCard project={project} client:visible />
+				))
+			}
+		</div>
+	</section>
+
+	<!-- Contact Section -->
+	<section class='contact' id='contact'>
+		<div class='contact-container'>
+			<h2>Contacto</h2>
+			<ContactForm client:load />
+
+			<div class='contact-info'>
+				<p>✉️ sebastian@example.com</p>
+				<p>📱 Disponible para proyectos freelance</p>
+			</div>
+		</div>
+	</section>
+</Layout>
+
+<style>
+	/* Hero styles */
+	.hero {
+		min-height: 100vh;
+		display: grid;
+		place-items: center;
+		background: linear-gradient(
+			135deg,
+			var(--color-bg) 0%,
+			var(--color-surface) 100%
+		);
+		position: relative;
+		overflow: hidden;
+	}
+
+	.hero-container {
+		display: grid;
+		grid-template-columns: 1fr 1fr;
+		gap: var(--space-lg);
+		align-items: center;
+		max-width: 1200px;
+		width: 100%;
+		padding: var(--space-md);
+	}
+
+	/* Typewriter effect */
+	.typewriter {
+		overflow: hidden;
+		border-right: 3px solid var(--color-primary);
+		white-space: nowrap;
+		animation:
+			typing 3.5s steps(40, end),
+			blink-caret 0.75s step-end infinite;
+	}
+
+	@keyframes typing {
+		from {
+			width: 0;
+		}
+		to {
+			width: 100%;
+		}
+	}
+
+	@keyframes blink-caret {
+		from,
+		to {
+			border-color: transparent;
+		}
+		50% {
+			border-color: var(--color-primary);
+		}
+	}
+
+	/* Projects grid */
+	.projects {
+		padding: var(--space-lg) var(--space-md);
+		background: var(--color-surface);
+	}
+
+	.projects-grid {
+		container-type: inline-size;
+		display: grid;
+		gap: var(--space-md);
+		margin-top: var(--space-lg);
+	}
+</style>

@@ -1,0 +1,31 @@
+{
+  "name": "portfolio-astro-sebastian-pena",
+  "type": "module",
+  "version": "0.0.1",
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview",
+    "astro": "astro"
+  },
+  "dependencies": {
+    "@astrojs/check": "^0.9.6",
+    "@astrojs/partytown": "^2.1.4",
+    "@astrojs/react": "^4.4.2",
+    "@builder.io/partytown": "^0.10.3",
+    "@fontsource-variable/inter": "^5.2.8",
+    "@fontsource/jetbrains-mono": "^5.2.8",
+    "@splinetool/runtime": "^1.12.5",
+    "@types/three": "^0.181.0",
+    "astro": "^5.16.3",
+    "react": "^19.2.0",
+    "react-dom": "^19.2.0",
+    "three": "^0.181.2",
+    "typescript": "^5.9.3"
+  },
+  "devDependencies": {
+    "@splinetool/loader": "^1.12.5",
+    "@types/react": "^19.2.7",
+    "@types/react-dom": "^19.2.3"
+  }
+}
